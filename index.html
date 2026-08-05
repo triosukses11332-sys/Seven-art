@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEVEN ART OFFICIAL</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Background Anime Style */
+        .bg-anime {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a0a2e 50%, #0a0a0a 100%);
+        }
+
+        .bg-anime::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255, 0, 150, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(0, 150, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 50% 100%, rgba(255, 0, 255, 0.1) 0%, transparent 50%);
+            animation: pulseBg 8s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulseBg {
+            0% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        /* Floating Particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            animation: float linear infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% {
+                transform: translateY(-10vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #ff0066, #6600ff);
+            border-radius: 4px;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header / Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ff0066, #ff66ff, #6600ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(255, 0, 102, 0.3);
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            font-weight: 300;
+            -webkit-text-fill-color: #fff;
+            background: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #aaa;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #ff0066, #6600ff);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #fff;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .btn-join-nav {
+            background: linear-gradient(135deg, #ff0066, #6600ff);
+            padding: 10px 25px;
+            border-radius: 50px;
+            color: #fff !important;
+            font-weight: 700 !important;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(255, 0, 102, 0.3);
+        }
+
+        .btn-join-nav:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 40px rgba(255, 0, 102, 0.5);
+        }
+
+        .btn-join-nav::after {
+            display: none !important;
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 80px 0 60px;
+            position: relative;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 0, 102, 0.15);
+            border: 1px solid rgba(255, 0, 102, 0.3);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            color: #ff66aa;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            font-weight: 600;
+            animation: glowBadge 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glowBadge {
+            0% { box-shadow: 0 0 10px rgba(255, 0, 102, 0.2); }
+            100% { box-shadow: 0 0 30px rgba(255, 0, 102, 0.5); }
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #ffffff 0%, #ff66ff 50%, #6600ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: none;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #ccc;
+            max-width: 600px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        /* MOTIVASI QUOTE - STYLE KEREN */
+        .motivasi-quote {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 0, 102, 0.15);
+            border-radius: 20px;
+            padding: 30px 40px;
+            margin: 20px auto 30px;
+            max-width: 750px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .motivasi-quote:hover {
+            border-color: rgba(255, 0, 102, 0.4);
+            box-shadow: 0 0 50px rgba(255, 0, 102, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .motivasi-quote::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: 10px;
+            font-size: 8rem;
+            color: rgba(255, 0, 102, 0.05);
+            font-family: Georgia, serif;
+        }
+
+        .motivasi-quote .quote-icon {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 2rem;
+            color: rgba(255, 0, 102, 0.1);
+        }
+
+        .motivasi-quote blockquote {
+            font-size: 1.3rem;
+            font-style: italic;
+            color: #e0e0e0;
+            line-height: 1.8;
+            position: relative;
+            z-index: 1;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        .motivasi-quote blockquote i {
+            color: #ff66aa;
+            margin: 0 5px;
+        }
+
+        .motivasi-quote .quote-author {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .motivasi-quote .quote-author .author-line {
+            flex: 1;
+            max-width: 100px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 0, 102, 0.3));
+        }
+
+        .motivasi-quote .quote-author strong {
+            color: #ff66aa;
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        .motivasi-quote .quote-author .owner-tag {
+            background: linear-gradient(135deg, #ff0066, #6600ff);
+            padding: 2px 12px;
+            border-radius: 50px;
+            font-size: 0.6rem;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 1px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            padding: 15px 40px;
+            border-radius: 50px;
+            border: none;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            background: linear-gradient(135deg, #ff0066, #6600ff);
+            color: #fff;
+            box-shadow: 0 0 30px rgba(255, 0, 102, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 0 50px rgba(255, 0, 102, 0.5);
+        }
+
+        .btn-secondary {
+            padding: 15px 40px;
+            border-radius: 50px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            background: transparent;
+            color: #fff;
+        }
+
+        .btn-secondary:hover {
+            border-color: #ff0066;
+            background: rgba(255, 0, 102, 0.1);
+            transform: translateY(-3px);
+        }
+
+        /* Stats */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            padding: 40px 0;
+            margin-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 0, 102, 0.3);
+            box-shadow: 0 10px 30px rgba(255, 0, 102, 0.1);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ff0066, #6600ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-label {
+            color: #888;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        /* About Section */
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #fff, #ff66ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-align: center;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #999;
+            max-width: 600px;
+            margin: 0 auto 50px;
+            font-size: 1.1rem;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about-text p {
+            color: #ccc;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .feature-item {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .feature-item:hover {
+            background: rgba(255, 0, 102, 0.05);
+            border-color: rgba(255, 0, 102, 0.2);
+            transform: translateY(-3px);
+        }
+
+        .feature-item i {
+            font-size: 2rem;
+            background: linear-gradient(135deg, #ff0066, #6600ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .feature-item h4 {
+            color: #fff;
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+
+        .feature-item p {
+            color: #888;
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+
+        /* Owner Section */
+        .owners {
+            padding: 60px 0;
+        }
+
+        .owner-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .owner-card {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .owner-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 0, 102, 0.05), transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .owner-card:hover::before {
+            opacity: 1;
+        }
+
+        .owner-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(255, 0, 102, 0.3);
+            box-shadow: 0 20px 60px rgba(255, 0, 102, 0.1);
+        }
+
+        .owner-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, #ff0066, #6600ff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #fff;
+            box-shadow: 0 0 40px rgba(255, 0, 102, 0.2);
+            position: relative;
+            z-index: 1;
+        }
+
+        .owner-card h3 {
+            font-size: 1.3rem;
+            color: #fff;
+            margin-bottom: 5px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .owner-card p {
+            color: #888;
+            font-size: 0.9rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .owner-badge {
+            display: inline-block;
+            background: rgba(255, 0, 102, 0.15);
+            color: #ff66aa;
+            padding: 3px 15px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-top: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Portfolio / Gallery */
+        .portfolio {
+            padding: 60px 0;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .portfolio-item {
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+            aspect-ratio: 1/1;
+            background: linear-gradient(135deg, #1a0a2e, #0a0a0a);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: rgba(255, 255, 255, 0.1);
+        }
+
+        .portfolio-item:hover {
+            transform: scale(1.03);
+            border-color: rgba(255, 0, 102, 0.3);
+            box-shadow: 0 20px 60px rgba(255, 0, 102, 0.15);
+        }
+
+        .portfolio-item .overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 20px;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            transform: translateY(100%);
+            transition: transform 0.4s ease;
+        }
+
+        .portfolio-item:hover .overlay {
+            transform: translateY(0);
+        }
+
+        .portfolio-item .overlay h4 {
+            color: #fff;
+            font-size: 0.9rem;
+        }
+
+        .portfolio-item .overlay p {
+            color: #aaa;
+            font-size: 0.8rem;
+        }
+
+        /* CTA Join */
+        .cta-section {
+            padding: 60px 0;
+            text-align: center;
+            background: rgba(255, 0, 102, 0.03);
+            border-radius: 30px;
+            margin: 40px 0;
+            border: 1px solid rgba(255, 0, 102, 0.1);
+        }
+
+        .cta-section h2 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #fff, #ff66ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .cta-section p {
+            color: #aaa;
+            max-width: 500px;
+            margin: 0 auto 30px;
+            font-size: 1.1rem;
+        }
+
+        .btn-join {
+            padding: 18px 50px;
+            border-radius: 50px;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: linear-gradient(135deg, #ff0066, #6600ff);
+            color: #fff;
+            box-shadow: 0 0 40px rgba(255, 0, 102, 0.3);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-join:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 0 70px rgba(255, 0, 102, 0.6);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px 0 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .footer .socials {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .footer .socials a {
+            color: #666;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .footer .socials a:hover {
+            color: #ff0066;
+            transform: translateY(-3px);
+        }
+
+        /* Footer Quote */
+        .footer-quote {
+            max-width: 600px;
+            margin: 15px auto 25px;
+            padding: 15px 25px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 12px;
+            border-left: 3px solid #ff0066;
+            position: relative;
+        }
+
+        .footer-quote i {
+            color: #ff66aa;
+            margin-right: 8px;
+        }
+
+        .footer-quote span {
+            color: #aaa;
+            font-style: italic;
+            font-size: 0.95rem;
+            letter-spacing: 0.3px;
+        }
+
+        .footer-quote .footer-author {
+            display: block;
+            margin-top: 5px;
+            font-size: 0.8rem;
+            color: #ff66aa;
+            font-weight: 600;
+            font-style: normal;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            .owner-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .portfolio-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                align-items: center;
+            }
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .hero p {
+                font-size: 1rem;
+                padding: 0 20px;
+            }
+            .motivasi-quote {
+                padding: 20px;
+                margin: 15px 10px 25px;
+            }
+            .motivasi-quote blockquote {
+                font-size: 1rem;
+            }
+            .motivasi-quote .quote-author strong {
+                font-size: 0.8rem;
+            }
+            .owner-grid {
+                grid-template-columns: 1fr;
+            }
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+            .about-features {
+                grid-template-columns: 1fr;
+            }
+            .cta-section h2 {
+                font-size: 2rem;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            .stats {
+                grid-template-columns: 1fr 1fr;
+            }
+            .stat-number {
+                font-size: 1.8rem;
+            }
+            .footer-quote {
+                margin: 15px 10px 25px;
+                padding: 12px 18px;
+            }
+            .footer-quote span {
+                font-size: 0.85rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            .btn-primary, .btn-secondary {
+                width: 100%;
+                text-align: center;
+            }
+            .container {
+                padding: 10px;
+            }
+            .stats {
+                grid-template-columns: 1fr;
+            }
+            .logo {
+                font-size: 1.5rem;
+            }
+            .motivasi-quote blockquote {
+                font-size: 0.9rem;
+            }
+            .motivasi-quote .quote-author {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .motivasi-quote .quote-author .author-line {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background -->
+    <div class="bg-anime"></div>
+    
+    <!-- Particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Container -->
+    <div class="container">
+
+        <!-- Navbar -->
+        <nav class="navbar">
+            <div class="logo">𝙎𝙀𝙑𝙀𝙉 <span>𝘼𝙍𝙏</span></div>
+            <ul class="nav-links">
+                <li><a href="#about">Tentang</a></li>
+                <li><a href="#owners">Owner</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#join" class="btn-join-nav">Join Komunitas</a></li>
+            </ul>
+        </nav>
+
+        <!-- Hero -->
+        <section class="hero" id="home">
+            <div class="hero-badge">
+                <i class="fas fa-crown"></i> Komunitas Creator Anime Edit
+            </div>
+            <h1>#SevenArt<br>Official</h1>
+            <p>
+                Tempat berkumpulnya para kreator anime edit dari seluruh Indonesia. 
+                Kembangkan skill Alight Motion-mu bersama kami!
+            </p>
+
+            <!-- MOTIVASI QUOTE - Dari Danzz -->
+            <div class="motivasi-quote">
+                <div class="quote-icon"><i class="fas fa-quote-right"></i></div>
+                <blockquote>
+                    <i class="fas fa-star" style="font-size:0.6rem; vertical-align:middle;"></i>
+                    Jangan pernah menyerah pada mimpi, karena setiap kegagalan adalah 
+                    batu loncatan menuju kesuksesan. Teruslah berkarya, karena di balik 
+                    setiap edit-an ada cerita yang bisa menginspirasi dunia.
+                    <i class="fas fa-star" style="font-size:0.6rem; vertical-align:middle;"></i>
+                </blockquote>
+                <div class="quote-author">
+                    <span class="author-line"></span>
+                    <strong>— Danzz</strong>
+                    <span class="owner-tag">OWNER</span>
+                    <span class="author-line"></span>
+                </div>
+            </div>
+
+            <div class="hero-buttons">
+                <a href="#join" class="btn-primary">
+                    <i class="fas fa-user-plus"></i> Gabung Sekarang
+                </a>
+                <a href="#about" class="btn-secondary">
+                    <i class="fas fa-info-circle"></i> Pelajari Lebih
+                </a>
+            </div>
+        </section>
+
+        <!-- Stats -->
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-number">500+</div>
+                <div class="stat-label">Member Aktif</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">1.2K+</div>
+                <div class="stat-label">Karya Tercipta</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">3</div>
+                <div class="stat-label">Owner Komunitas</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">Aktif Berkolaborasi</div>
+            </div>
+        </div>
+
+        <!-- About -->
+        <section id="about" style="padding: 60px 0;">
+            <h2 class="section-title">Tentang Kami</h2>
+            <p class="section-subtitle">
+                SEVEN ART OFFICIAL adalah komunitas yang berfokus pada editing anime menggunakan Alight Motion. 
+                Kami hadir untuk menjadi wadah kreatif bagi para editor pemula hingga profesional.
+            </p>
+            <div class="about-grid">
+                <div class="about-text">
+                    <p>
+                        <strong style="color:#ff66aa;">#SevenArt</strong> didirikan dengan semangat untuk 
+                        menghubungkan para pecinta anime dan editing di Indonesia. Kami percaya bahwa setiap orang 
+                        memiliki bakat yang bisa dikembangkan melalui kolaborasi dan saling mendukung.
+                    </p>
+                    <p>
+                        Di komunitas ini, kamu akan belajar teknik-teknik editing Alight Motion, 
+                        berbagi karya, mengikuti challenge seru, dan tentunya mendapatkan banyak teman baru 
+                        dengan minat yang sama.
+                    </p>
+                </div>
+                <div class="about-features">
+                    <div class="feature-item">
+                        <i class="fas fa-video"></i>
+                        <h4>Editing Anime</h4>
+                        <p>Fokus pada edit anime dengan Alight Motion</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-users"></i>
+                        <h4>Komunitas Solid</h4>
+                        <p>500+ member aktif saling mendukung</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-trophy"></i>
+                        <h4>Challenge & Event</h4>
+                        <p>Berbagai kompetisi seru setiap bulan</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-graduation-cap"></i>
+                        <h4>Belajar Bareng</h4>
+                        <p>Tutorial dan tips dari para senior</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Owners -->
+        <section id="owners" class="owners">
+            <h2 class="section-title">👑 Owner Komunitas</h2>
+            <p class="section-subtitle">
+                Mereka adalah para pendiri dan penggerak utama SEVEN ART OFFICIAL
+            </p>
+            <div class="owner-grid">
+                <div class="owner-card">
+                    <div class="owner-avatar">D</div>
+                    <h3>Danzz</h3>
+                    <p>Founder & Lead Editor</p>
+                    <span class="owner-badge"><i class="fas fa-crown"></i> Owner</span>
+                </div>
+                <div class="owner-card">
+                    <div class="owner-avatar">R</div>
+                    <h3>Ramzz</h3>
+                    <p>Co-Founder & Creative Director</p>
+                    <span class="owner-badge"><i class="fas fa-crown"></i> Owner</span>
+                </div>
+                <div class="owner-card">
+                    <div class="owner-avatar">A</div>
+                    <h3>Andraa</h3>
+                    <p>Co-Founder & Mentor</p>
+                    <span class="owner-badge"><i class="fas fa-crown"></i> Owner</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio -->
+        <section id="portfolio" class="portfolio">
+            <h2 class="section-title">🎨 Karya Member</h2>
+            <p class="section-subtitle">
+                Beberapa karya terbaik dari komunitas SEVEN ART OFFICIAL
+            </p>
+            <div class="portfolio-grid">
+                <div class="portfolio-item">
+                    <i class="fas fa-play"></i>
+                    <div class="overlay">
+                        <h4>AMV - Demon Slayer</h4>
+                        <p>by Danzz</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <i class="fas fa-play"></i>
+                    <div class="overlay">
+                        <h4>Jujutsu Kaisen Edit</h4>
+                        <p>by Ramzz</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <i class="fas fa-play"></i>
+                    <div class="overlay">
+                        <h4>Naruto Shippuden AMV</h4>
+                        <p>by Andraa</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <i class="fas fa-play"></i>
+                    <div class="overlay">
+                        <h4>Attack on Titan Edit</h4>
+                        <p>by Member</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <i class="fas fa-play"></i>
+                    <div class="overlay">
+                        <h4>One Piece AMV</h4>
+                        <p>by Member</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <i class="fas fa-play"></i>
+                    <div class="overlay">
+                        <h4>My Hero Academia Edit</h4>
+                        <p>by Member</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Join -->
+        <section id="join" class="cta-section">
+            <h2>🚀 Gabung Sekarang!</h2>
+            <p>
+                Jangan lewatkan kesempatan untuk menjadi bagian dari komunitas 
+                kreator anime edit terbaik di Indonesia.
+            </p>
+            <a href="https://chat.whatsapp.com/GNYDeo79pkB965stBmYW4P" target="_blank" class="btn-join">
+                <i class="fab fa-whatsapp"></i> Join via WhatsApp
+            </a>
+            <br><br>
+            <p style="font-size:0.9rem; color:#666; max-width:400px; margin:0 auto;">
+                <i class="fas fa-shield-alt"></i> Komunitas aman dan terbuka untuk semua kalangan
+            </p>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="socials">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-tiktok"></i></a>
+                <a href="https://chat.whatsapp.com/GNYDeo79pkB965stBmYW4P" target="_blank"><i class="fab fa-whatsapp"></i></a>
+            </div>
+
+            <!-- FOOTER QUOTE MOTIVASI -->
+            <div class="footer-quote">
+                <i class="fas fa-quote-left"></i>
+                <span>Kegagalan adalah guru terbaik, selama kamu masih bisa berdiri dan berkarya, 
+                maka kamu belum kalah. Teruslah melangkah, karena setiap langkah adalah pelajaran berharga.</span>
+                <span class="footer-author">— Danzz, Owner SEVEN ART OFFICIAL</span>
+            </div>
+
+            <p>
+                &copy; 2026 𝙎𝙀𝙑𝙀𝙉 𝘼𝙍𝙏 𝙊𝙁𝙁𝙄𝘾𝙄𝘼𝙇 | Built with <i class="fas fa-heart" style="color:#ff0066;"></i> for Anime Editors
+            </p>
+            <p style="font-size:0.7rem; margin-top:5px; color:#444;">
+                #SevenArt #AlightMotion #AnimeEdit
+            </p>
+        </footer>
+
+    </div>
+
+    <script>
+        // Particle System
+        (function createParticles() {
+            const container = document.getElementById('particles');
+            const count = 50;
+            for (let i = 0; i < count; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                const size = Math.random() * 4 + 2;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDuration = (Math.random() * 20 + 15) + 's';
+                particle.style.animationDelay = (Math.random() * 20) + 's';
+                particle.style.background = `rgba(255, ${Math.floor(Math.random() * 100 + 100)}, 255, ${Math.random() * 0.5 + 0.2})`;
+                container.appendChild(particle);
+            }
+        })();
+
+        // Smooth Scroll for Nav Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Navbar Join Button
+        document.querySelector('.btn-join-nav').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('join').scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
+
+</body>
+</html>
